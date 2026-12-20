@@ -1,4 +1,4 @@
-namespace core;
+namespace linalg_block_core;
 
 import std;
 

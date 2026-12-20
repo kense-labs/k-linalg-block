@@ -1,7 +1,7 @@
 namespace linalg_block;
 
 import std;
-import .internal.core;
+import .internal.linalg_block_core;
 
 struct BlockMatrix {
     ok:   bool    = false,
@@ -27,9 +27,9 @@ fn join_blocks(tl: const f64[:], tr: const f64[:], bl: const f64[:], br: const f
     let rows = r1 + r2;
     let cols = c1 + c2;
     var out = BlockMatrix { ok: true, rc: 0, rows: rows, cols: cols, .. };
-    core::copy_quadrant(tl, out.data[..], r1, c1, 0, 0, cols);
-    core::copy_quadrant(tr, out.data[..], r1, c2, 0, c1, cols);
-    core::copy_quadrant(bl, out.data[..], r2, c1, r1, 0, cols);
-    core::copy_quadrant(br, out.data[..], r2, c2, r1, c1, cols);
+    linalg_block_core::copy_quadrant(tl, out.data[..], r1, c1, 0, 0, cols);
+    linalg_block_core::copy_quadrant(tr, out.data[..], r1, c2, 0, c1, cols);
+    linalg_block_core::copy_quadrant(bl, out.data[..], r2, c1, r1, 0, cols);
+    linalg_block_core::copy_quadrant(br, out.data[..], r2, c2, r1, c1, cols);
     return out;
 }
