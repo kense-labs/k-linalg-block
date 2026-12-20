@@ -1,6 +1,6 @@
 # k-linalg-block
 
-K1616 · 分块矩阵 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1616 · 分块矩阵 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 2x2 分块矩阵装配器，校验相邻块的行列维度一致性并按行主序拼接为完整矩阵。
 
@@ -11,7 +11,7 @@ K1616 · 分块矩阵 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import linalg_block;`：
 
 ```sh
-k add kense-labs/k-linalg-block --version "^0.1.0"
+k add kense-labs/k-linalg-block --version "^0.1.1"
 k lock
 k audit
 ```
