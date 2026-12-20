@@ -16,5 +16,10 @@ fn main() {
 
     let m2 = linalg_block::join_blocks(tr[..], tr[..], br[..], br[..], 1, 1, 1, 1);
     assert(m2.ok && m2.rows == 2 && m2.cols == 2 && abs(m2.data[0] - 3.0) < 1.0e-12);
+
+    let bad_len = linalg_block::join_blocks(tl[..], tr[..], bl[..], br[..], 1, 1, 1, 1);
+    assert(!bad_len.ok && bad_len.rc == 2);
+    assert(linalg_block::block_diagnostic(0) == "ok");
+    assert(linalg_block::block_diagnostic(2) == "block buffer size mismatch");
     print("E2E OK");
 }
